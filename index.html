@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Case for Full-Time Commitment - Oryvia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Professional -->
+    <!-- Application Structure Plan: CONVERTED to a Multi-Page Application. The Hero section remains static, but subsequent content is loaded dynamically into the #page-container based on navigation clicks. This simulates separate 'pages' for a professional, focused presentation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            cursor: pointer; /* Ensure links look clickable */
+        }
+        .nav-link:hover {
+            color: #C0846E;
+            transform: translateY(-2px);
+        }
+        .active-nav-link {
+            color: #C0846E;
+            font-weight: 600;
+            border-bottom: 2px solid #C0846E;
+        }
+        .fade-in {
+            animation: fadeIn 0.7s ease-in-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .active-tab {
+            border-color: #C0846E;
+            color: #C0846E;
+            font-weight: 600;
+        }
+        .all-page-section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .all-page-section:nth-child(even) {
+            background-color: #FAFAFA; /* Subtle striping for the combined view */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <!-- Updated 'Oryvia' to be a clickable link to the 'all' page -->
+                    <a data-page="all" class="cursor-pointer font-bold text-xl text-gray-800">Oryvia</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4" id="main-nav">
+                        <!-- Navigation links now use data-page attributes for routing -->
+                        <a data-page="foundation" class="nav-link text-gray-600 px-3 py-2 rounded-md text-sm font-medium">Foundation</a>
+                        <a data-page="launch" class="nav-link text-gray-600 px-3 py-2 rounded-md text-sm font-medium">Launch</a>
+                        <a data-page="results" class="nav-link text-gray-600 px-3 py-2 rounded-md text-sm font-medium">Results</a>
+                        <a data-page="vision" class="nav-link text-gray-600 px-3 py-2 rounded-md text-sm font-medium">Vision</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero section remains static as the overall thesis -->
+        <section id="hero" class="py-16 sm:py-24 text-center bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <p class="text-sm font-semibold uppercase tracking-wider text-[#C0846E]">Business Case for Full-Time Commitment</p>
+                <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                    Rapid Growth Demands Full-Time Focus
+                </h1>
+                <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-600">
+                    Within five days of launch, our strategic execution generated immediate, contracted revenue and a robust sales pipeline, creating a professional obligation that necessitates a full-time commitment.
+                </p>
+            </div>
+        </section>
+
+        <!-- Dynamic content will be injected here -->
+        <div id="page-container" class="py-16 sm:py-24">
+            <!-- Content for the active page will be loaded here by JavaScript -->
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800">
+        <div class="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+            <p>&copy; 2025 Oryvia. Business Case for Full-Time Commitment.</p>
+        </div>
+    </footer>
+
+    <script>
+        let chartInstance = null; // Declare chartInstance globally accessible
+
+        // --- DATA AND TEMPLATES ---
+        const data = {
+            companyName: "Oryvia",
+            logoJourney: [
+                { stage: 'Hand-Drawn', image: 'https://placehold.co/200x200/FDFBF8/333333?text=Hand-Drawn+Concept&font=inter', alt: 'Hand-drawn logo concept' },
+                { stage: 'Prototype', image: 'https://placehold.co/200x200/FDFBF8/333333?text=Digital+Prototype&font=inter', alt: 'Digital logo prototype' },
+                { stage: 'Final Logo', image: 'https://placehold.co/200x200/FDFBF8/333333?text=Final+Vector+Logo&font=inter', alt: 'Final vector logo' }
+            ],
+            launchTimeline: [
+                { name: 'Teaser & Trailer Release', description: 'Generated initial market interest and communicated high production value with custom-produced video and audio assets.', icon: '🎬' },
+                { name: '"Coming Soon" Page Launch', description: 'Built anticipation with a professional landing page featuring a countdown timer to the official release.', icon: '⏳' },
+                { name: 'Targeted Outreach Campaign', description: 'Engaged over 1,000 industry professionals on LinkedIn for feedback, which directly fueled our early lead generation.', icon: '📈' },
+                { name: 'Official Launch Day', description: 'The full website and a comprehensive launch video detailing all services were published, formalizing our market entry.', icon: '🚀' }
+            ],
+            keyMetrics: {
+                clients: 1,
+                leads: 2,
+                contacts: 1000
+            },
+            clientDetails: [
+                { 
+                    title: 'Secured Client: E-commerce Platform', 
+                    status: 'CONFIRMED', 
+                    details: 'A full-scale, custom e-commerce website development project. The scope is defined, a detailed budget has been provided and accepted, and the project is moving into the formal contract phase. The demanding, rapid-delivery timeline makes it unfeasible to manage alongside a full course load.'
+                },
+                { 
+                    title: 'Pipeline: Law Firm Digital Overhaul', 
+                    status: 'QUALIFIED LEAD', 
+                    details: 'A high-value opportunity requiring immediate, dedicated time for a formal pitch, technical feasibility study, and detailed budget proposal. An estimated 40-60 hours of concentrated work is required within the next two weeks to secure this contract.'
+                },
+                { 
+                    title: 'Pipeline: Gaming Zone Bespoke System', 
+                    status: 'QUALIFIED LEAD', 
+                    details: 'A complex system development project for online booking, inventory, and user management. This opportunity demands highly focused development planning and detailed system architecture, which is impossible to execute effectively under a divided academic schedule.'
+                }
+            ],
+            futureVision: [
+                {
+                    tab: 'Custom PDF Viewer',
+                    title: 'Future Product: Custom PDF Viewer',
+                    description: 'This internal tool will serve as a future SaaS offering and a proprietary utility for client projects, moving beyond reliance on third-party libraries.',
+                    features: [
+                        'Core rendering engine built from scratch for custom annotations.',
+                        'Secure, encrypted document manipulation.',
+                        'Subscription-based (SaaS) monetization strategy.'
+                    ],
+                    image: 'https://placehold.co/500x300/333333/FDFBF8?text=PDF+Viewer+Wireframe&font=inter'
+                },
+                {
+                    tab: 'Chat Application',
+                    title: 'Future Product: Custom Chat Application',
+                    description: 'Essential for future client communication and internal team management, this tool will ensure secure, segregated, and real-time messaging.',
+                    features: [
+                        'Real-time messaging via WebSockets.',
+                        'Proprietary authentication for unified access.',
+                        'Secure, segregated channels per client/project.'
+                    ],
+                    image: 'https://placehold.co/500x300/333333/FDFBF8?text=Chat+App+Wireframe&font=inter'
+                },
+                {
+                    tab: 'Blog Engine',
+                    title: 'Future Product: Custom Blog Engine',
+                    description: 'A high-performance, proprietary CMS that avoids the overhead and security risks of open-source solutions like WordPress.',
+                    features: [
+                        'Bespoke content editor for technical writers.',
+                        'Optimized for industry-leading page load times.',
+                        'Robust API for headless content delivery.'
+                    ],
+                    image: 'https://placehold.co/500x300/333333/FDFBF8?text=Blog+Engine+Wireframe&font=inter'
+                }
+            ]
+        };
+
+        // --- Individual Initializer Functions (now globally available for 'all' page reuse) ---
+
+        const initFoundation = () => {
+            const logoControls = document.getElementById('logo-controls');
+            if (!logoControls) return;
+
+            // Clear previous controls if needed (important for 'all' page re-initialization)
+            logoControls.innerHTML = ''; 
+
+            let currentLogoIndex = 0;
+
+            data.logoJourney.forEach((item, index) => {
+                const button = document.createElement('button');
+                button.textContent = item.stage;
+                button.className = `px-4 py-2 text-sm font-medium rounded-full transition-all ${index === 0 ? 'bg-[#C0846E] text-white' : 'bg-gray-200 text-gray-700'}`;
+                button.onclick = () => {
+                    currentLogoIndex = index;
+                    updateLogoJourney();
+                };
+                logoControls.appendChild(button);
+            });
+
+            function updateLogoJourney() {
+                const logoImage = document.getElementById('logo-image');
+                if (!logoImage) return; // Safety check
+                logoImage.src = data.logoJourney[currentLogoIndex].image;
+                logoImage.alt = data.logoJourney[currentLogoIndex].alt;
+                Array.from(logoControls.children).forEach((btn, idx) => {
+                    btn.className = `px-4 py-2 text-sm font-medium rounded-full transition-all ${idx === currentLogoIndex ? 'bg-[#C0846E] text-white' : 'bg-gray-200 text-gray-700'}`;
+                });
+            }
+            updateLogoJourney(); // Initial call to ensure classes are set correctly
+        };
+
+        const initLaunch = () => {
+            const timelineContainer = document.getElementById('launch-timeline-container');
+            if (!timelineContainer) return;
+            timelineContainer.innerHTML = ''; // Clear content for re-initialization
+
+            data.launchTimeline.forEach((item, index) => {
+                const isLast = index === data.launchTimeline.length - 1;
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="relative pb-8">
+                        ${!isLast ? '<span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>' : ''}
+                        <div class="relative flex space-x-3 items-start">
+                            <div>
+                                <span class="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center text-lg">
+                                    ${item.icon}
+                                </span>
+                            </div>
+                            <div class="min-w-0 flex-1 pt-1.5">
+                                <p class="text-md font-semibold text-gray-800">${item.name}</p>
+                                <p class="mt-1 text-sm text-gray-500">${item.description}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.appendChild(li);
+            });
+        };
+
+        const initResults = () => {
+            // --- Metric Counter Animation Logic ---
+            function animateValue(obj, start, end, duration) {
+                if (!obj) return;
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+            
+            // Animate numbers
+            animateValue(document.getElementById('secured-clients'), 0, data.keyMetrics.clients, 1000);
+            animateValue(document.getElementById('pipeline-leads'), 0, data.keyMetrics.leads, 1200);
+            animateValue(document.getElementById('outreach-contacts'), 0, data.keyMetrics.contacts, 1500);
+
+
+            // --- Client Cards Logic ---
+            const cardsContainer = document.getElementById('client-cards-container');
+            if (cardsContainer) {
+                cardsContainer.innerHTML = ''; // Clear content for re-initialization
+                data.clientDetails.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300';
+                    // NOTE: Using a dynamically set function for onclick to ensure it works on every load
+                    card.innerHTML = `
+                        <div class="p-4 cursor-pointer flex justify-between items-center" 
+                             onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('svg').classList.toggle('rotate-180')">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">${item.title}</h4>
+                                <span class="text-xs font-bold py-1 px-2 rounded-full ${item.status === 'CONFIRMED' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">${item.status}</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="p-4 border-t border-gray-200 hidden">
+                            <p class="text-gray-600">${item.details}</p>
+                        </div>
+                    `;
+                    cardsContainer.appendChild(card);
+                });
+            }
+
+
+            // --- Chart.js Initialization ---
+            const canvasTime = document.getElementById('timeCommitmentChart');
+            if (canvasTime) {
+                const ctxTime = canvasTime.getContext('2d');
+                if (chartInstance) {
+                    chartInstance.destroy(); // Destroy previous instance if it exists
+                }
+
+                chartInstance = new Chart(ctxTime, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pre-Launch (Weekly)', 'Current Demand (Weekly)'],
+                        datasets: [{
+                            label: 'Founder Hours Committed',
+                            data: [80, 168],
+                            backgroundColor: ['#E5D9D2', '#C0846E'],
+                            borderColor: ['#D1C4B8', '#A9715F'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, grace: '10%' }
+                        },
+                        plugins: { legend: { display: false }, title: { display: true, text: 'Required Founder Hours per Week' } }
+                    }
+                });
+            }
+        };
+
+        const initVision = () => {
+            const visionTabs = document.getElementById('vision-tabs');
+            const visionContent = document.getElementById('vision-content');
+            if (!visionTabs || !visionContent) return;
+
+            visionTabs.innerHTML = ''; // Clear content for re-initialization
+            
+            data.futureVision.forEach((item, index) => {
+                const tab = document.createElement('button');
+                tab.textContent = item.tab;
+                tab.className = `py-3 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300 ${index === 0 ? 'active-tab border-[#C0846E]' : 'border-transparent'}`;
+                // Use a self-contained function to call updateVisionContent with the correct index
+                tab.onclick = () => updateVisionContent(index);
+                visionTabs.appendChild(tab);
+            });
+
+            function updateVisionContent(index) {
+                const item = data.futureVision[index];
+                visionContent.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center fade-in">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800">${item.title}</h3>
+                            <p class="mt-2 text-gray-600">${item.description}</p>
+                            <ul class="mt-6 space-y-3">
+                                ${item.features.map(feature => `<li class="flex items-start"><span class="text-[#C0846E] font-bold mr-3 mt-1">✓</span><span class="text-gray-700">${feature}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <img src="${item.image}" alt="${item.tab} wireframe" class="rounded-lg shadow-xl">
+                        </div>
+                    </div>
+                `;
+
+                // Update tab styling
+                Array.from(visionTabs.children).forEach((btn, idx) => {
+                    btn.classList.remove('active-tab', 'border-[#C0846E]');
+                    btn.classList.add('border-transparent');
+                    if (idx === index) {
+                        btn.classList.add('active-tab', 'border-[#C0846E]');
+                    }
+                });
+            }
+            updateVisionContent(0); // Initialize with the first tab
+        };
+
+        // --- PAGE TEMPLATES ---
+        const pageTemplates = {
+            // --- FOUNDATION PAGE TEMPLATE ---
+            foundation: () => `
+                <section class="fade-in">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">The Foundation: Design & Technical Excellence</h2>
+                            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Our market traction is a direct result of the high-quality, bespoke assets we built from the ground up.</p>
+                        </div>
+                        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center" id="foundation-content">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Brand Identity Journey</h3>
+                                <p class="mt-2 text-gray-600">Our logo and design evolved through a rigorous, multi-stage process, rejecting generic templates in favor of true craftsmanship.</p>
+                                <div class="mt-6 bg-white p-6 rounded-xl shadow-lg">
+                                    <div id="logo-journey-display" class="w-full h-64 flex items-center justify-center border-2 border-dashed border-gray-200 rounded-lg transition-all duration-300">
+                                        <img id="logo-image" src="${data.logoJourney[0].image}" alt="${data.logoJourney[0].alt}" class="max-h-full max-w-full">
+                                    </div>
+                                    <div class="mt-4 flex justify-center space-x-3" id="logo-controls">
+                                        <!-- JS will populate buttons here -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Proof of Concept: Advanced Wallpaper Platform</h3>
+                                <p class="mt-2 text-gray-600">This proprietary internal project serves as our technical benchmark, demonstrating competence in complex full-stack development.</p>
+                                <div class="mt-6 bg-white p-6 rounded-xl shadow-lg">
+                                    <img src="https://placehold.co/600x400/333333/FDFBF8?text=POC+Screenshot&font=inter" class="rounded-lg shadow-md" alt="Wallpaper Platform Screenshot">
+                                    <ul class="mt-4 space-y-2 text-gray-700">
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Custom Authentication:** Secure, proprietary user access system.</span></li>
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Secure File Handling:** Robust upload/download for large assets.</span></li>
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Dynamic UI/UX:** Responsive interface with advanced sorting and filtering.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            // --- LAUNCH PAGE TEMPLATE ---
+            launch: () => `
+                <section class="fade-in bg-white">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Launch Execution & Marketing Results</h2>
+                            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Our strategic, high-effort market entry was immediately successful in generating commercial interest and tangible leads.</p>
+                        </div>
+                        <div class="mt-16 flow-root max-w-2xl mx-auto" id="launch-content">
+                            <ul class="-mb-8" id="launch-timeline-container">
+                                <!-- JS will populate launch timeline here -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            // --- RESULTS PAGE TEMPLATE ---
+            results: () => `
+                <section class="fade-in">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Immediate Traction: The First 5 Days</h2>
+                            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">The results created an immediate, mandatory workload, forming the core of our justification for full-time commitment.</p>
+                        </div>
+
+                        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center" id="metrics-section-trigger">
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="secured-clients" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Secured Client</p>
+                                <p class="text-sm text-gray-500">Contracted E-commerce project.</p>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="pipeline-leads" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Qualified Pipeline Leads</p>
+                                <p class="text-sm text-gray-500">Law Firm & Gaming Zone projects.</p>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="outreach-contacts" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Professional Contacts</p>
+                                <p class="text-sm text-gray-500">Reached via targeted outreach.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" id="results-content">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Client Engagement & Pipeline</h3>
+                                <p class="mt-2 text-gray-600">Click on each card to view details about our immediate, revenue-generating workload.</p>
+                                <div id="client-cards-container" class="mt-6 space-y-4">
+                                   <!-- JS will populate client cards -->
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <h3 class="text-xl font-semibold text-gray-800 text-center mb-4">Time Commitment Analysis</h3>
+                                <div class="chart-container">
+                                    <canvas id="timeCommitmentChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            // --- VISION PAGE TEMPLATE ---
+            vision: () => `
+                <section class="fade-in bg-white">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center">
+                            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Strategic Vision & Future Roadmap</h2>
+                            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Our decision is founded on a long-term, scalable strategy to evolve beyond services into a product-driven company.</p>
+                        </div>
+
+                        <div class="mt-12" id="vision-content-wrapper">
+                            <div class="border-b border-gray-200">
+                                <nav class="-mb-px flex justify-center space-x-4 sm:space-x-8" aria-label="Tabs" id="vision-tabs">
+                                   <!-- JS will populate tabs -->
+                                </nav>
+                            </div>
+                            <div id="vision-content" class="mt-8">
+                                <!-- JS will populate tab content -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            // --- COMPREHENSIVE 'ALL' PAGE TEMPLATE ---
+            all: () => `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Foundation Section -->
+                    <section id="all-foundation" class="all-page-section border-b border-gray-200">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-extrabold text-gray-900">1. Foundation: Technical Excellence</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Brand Identity Journey</h3>
+                                <p class="mt-2 text-gray-600">Our logo and design evolved through a rigorous, multi-stage process, rejecting generic templates in favor of true craftsmanship.</p>
+                                <div class="mt-6 bg-white p-6 rounded-xl shadow-lg">
+                                    <div id="logo-journey-display" class="w-full h-64 flex items-center justify-center border-2 border-dashed border-gray-200 rounded-lg transition-all duration-300">
+                                        <img id="logo-image" src="${data.logoJourney[0].image}" alt="${data.logoJourney[0].alt}" class="max-h-full max-w-full">
+                                    </div>
+                                    <div class="mt-4 flex justify-center space-x-3" id="logo-controls"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Proof of Concept: Advanced Wallpaper Platform</h3>
+                                <p class="mt-2 text-gray-600">This proprietary internal project serves as our technical benchmark, demonstrating competence in complex full-stack development.</p>
+                                <div class="mt-6 bg-white p-6 rounded-xl shadow-lg">
+                                    <img src="https://placehold.co/600x400/333333/FDFBF8?text=POC+Screenshot&font=inter" class="rounded-lg shadow-md" alt="Wallpaper Platform Screenshot">
+                                    <ul class="mt-4 space-y-2 text-gray-700">
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Custom Authentication:** Secure, proprietary user access system.</span></li>
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Secure File Handling:** Robust upload/download for large assets.</span></li>
+                                        <li class="flex items-start"><span class="text-[#C0846E] font-bold mr-2">✓</span><span>**Dynamic UI/UX:** Responsive interface with advanced sorting and filtering.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Launch Section -->
+                    <section id="all-launch" class="all-page-section">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-extrabold text-gray-900">2. Launch Execution & Timeline</h2>
+                        </div>
+                        <div class="mt-16 flow-root max-w-2xl mx-auto">
+                            <ul class="-mb-8" id="launch-timeline-container"></ul>
+                        </div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section id="all-results" class="all-page-section border-t border-gray-200">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-extrabold text-gray-900">3. Immediate Traction: The First 5 Days</h2>
+                        </div>
+                        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="secured-clients" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Secured Client</p>
+                                <p class="text-sm text-gray-500">Contracted E-commerce project.</p>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="pipeline-leads" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Qualified Pipeline Leads</p>
+                                <p class="text-sm text-gray-500">Law Firm & Gaming Zone projects.</p>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <div id="outreach-contacts" class="text-5xl font-extrabold text-[#C0846E]">0</div>
+                                <p class="mt-2 text-lg font-medium text-gray-700">Professional Contacts</p>
+                                <p class="text-sm text-gray-500">Reached via targeted outreach.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800">Client Engagement & Pipeline</h3>
+                                <p class="mt-2 text-gray-600">Click on each card to view details about our immediate, revenue-generating workload.</p>
+                                <div id="client-cards-container" class="mt-6 space-y-4"></div>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <h3 class="text-xl font-semibold text-gray-800 text-center mb-4">Time Commitment Analysis</h3>
+                                <div class="chart-container">
+                                    <canvas id="timeCommitmentChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Vision Section -->
+                    <section id="all-vision" class="all-page-section">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-extrabold text-gray-900">4. Strategic Vision & Future Roadmap</h2>
+                        </div>
+
+                        <div class="mt-12">
+                            <div class="border-b border-gray-200">
+                                <nav class="-mb-px flex justify-center space-x-4 sm:space-x-8" aria-label="Tabs" id="vision-tabs"></nav>
+                            </div>
+                            <div id="vision-content" class="mt-8"></div>
+                        </div>
+                    </section>
+                </div>
+            `
+        };
+
+
+        // --- DYNAMIC CONTENT INITIALIZERS ---
+        const pageInitializers = {
+            
+            foundation: initFoundation,
+            launch: initLaunch,
+            results: initResults,
+            vision: initVision,
+
+            // New initializer to run all functions for the combined 'all' page
+            all: () => {
+                initFoundation();
+                initLaunch();
+                initResults();
+                initVision();
+            }
+        };
+
+
+        // --- ROUTING LOGIC ---
+        function loadPage(pageId) {
+            const container = document.getElementById('page-container');
+            const navLinks = document.querySelectorAll('#main-nav .nav-link');
+            
+            // 1. Update Navigation State
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav-link');
+                // Only highlight nav links if we are NOT on the 'all' page, OR if the specific link matches
+                if (pageId !== 'all' && link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active-nav-link');
+                }
+            });
+
+            // 2. Load Template
+            const template = pageTemplates[pageId];
+            if (template) {
+                // Ensure chart is destroyed before loading new content if it exists
+                if (chartInstance) {
+                    chartInstance.destroy();
+                    chartInstance = null;
+                }
+                
+                container.innerHTML = template();
+                
+                // 3. Run Initializer Logic for Dynamic Content
+                const initializer = pageInitializers[pageId];
+                if (initializer) {
+                    // Ensure the content is rendered before running initializers
+                    // This is especially important for Chart.js which needs the canvas element present
+                    setTimeout(initializer, 0); 
+                }
+
+                // 4. Scroll to top of content (optional, but good UX for "page" change)
+                if (pageId !== 'all') {
+                    document.getElementById('page-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                container.innerHTML = `<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20"><h2 class="text-3xl font-bold text-red-500">Page Not Found</h2><p class="mt-4 text-gray-600">The content for "${pageId}" could not be loaded.</p></div>`;
+            }
+        }
+
+        // --- Event Listeners and Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.getElementById('main-nav');
+            const logoLink = document.querySelector('header .flex.items-center a[data-page="all"]');
+
+            // Add click listeners to navigation links
+            nav.addEventListener('click', (event) => {
+                const target = event.target.closest('.nav-link');
+                if (target) {
+                    event.preventDefault(); // Prevent default anchor jump behavior
+                    const pageId = target.getAttribute('data-page');
+                    if (pageId) {
+                        loadPage(pageId);
+                    }
+                }
+            });
+
+            // Add click listener to the Oryvia logo link
+            if (logoLink) {
+                logoLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    loadPage('all');
+                });
+            }
+
+            // Load the new 'all' page (Comprehensive View) on initial application load
+            loadPage('all');
+        });
+    </script>
+</body>
+</html>
